@@ -1,1 +1,56 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jarvis</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: sans-serif;
+      background: #0b1020;
+      color: #e8ecff;
+    }
+    h1 { margin: 0 0 12px; }
+    input, select, button, textarea {
+      font-size: 16px;
+      padding: 10px;
+      margin: 4px 0;
+      border-radius: 8px;
+      border: none;
+    }
+    input, select, textarea { width: 100%; box-sizing: border-box; }
+    button { background: #3a6df0; color: white; margin-right: 6px; }
+    #log {
+      height: 40vh;
+      overflow-y: auto;
+      background: #151b33;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .me { color: #9ec1ff; margin-bottom: 8px; }
+    .jarvis { color: #b8f5c4; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Jarvis</h1>
 
+  <input id="key" type="password" placeholder="Groq API key">
+  <button onclick="saveKey()">Save key</button>
+
+  <select id="lang">
+    <option value="Hindi">Hindi</option>
+    <option value="English">English</option>
+  </select>
+
+  <div id="log"></div>
+
+  <input id="text" type="text" placeholder="Yahan likhiye ya mic dabaiye">
+  <button onclick="send()">Send</button>
+  <button onclick="exportNotes()">Export notes</button>
+
+  <script src="jarvis.js"></script>
+</body>
+</html>
