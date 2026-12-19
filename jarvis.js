@@ -87,10 +87,10 @@ addLine = function (who, text) {
   if (who !== "me" && window.speechSynthesis) {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    const l = langBox ? langBox.value.toLowerCase() : "hindi";
+    const l = langBox ? langBox.value.toLowerCase() : "hindi";.
     u.lang = l.includes("eng") ? "en-IN" : "hi-IN";
-    u.pitch = 0.5;
-    u.rate = 0.9;
+    u.pitch = 2.0;
+    u.rate = 1.0;
     speechSynthesis.speak(u);
   }
 };
