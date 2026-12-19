@@ -7,9 +7,9 @@
   "theme_color": "#0b1020",
   "icons": [
     {
-      "src": "iron-man-arc-reactor-1600-x-900-wallpaper-ns3ubmzstbmxpksa.webp",
-      "sizes": "1600x900",
-      "type": "image/webp",
+      "src": "IMG_20261219_203940.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
