@@ -89,7 +89,7 @@ addLine = function (who, text) {
     const u = new SpeechSynthesisUtterance(text);
     const l = langBox ? langBox.value.toLowerCase() : "hindi";
     u.lang = l.includes("eng") ? "en-IN" : "hi-IN";
-    u.pitch = 0.7;
+    u.pitch = 0.5;
     u.rate = 0.9;
     speechSynthesis.speak(u);
   }
