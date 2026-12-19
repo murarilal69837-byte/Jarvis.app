@@ -5,5 +5,12 @@
   "display": "standalone",
   "background_color": "#0b1020",
   "theme_color": "#0b1020",
-  "icons": []
+  "icons": [
+    {
+      "src": "iron-man-arc-reactor-1600-x-900-wallpaper-ns3ubmzstbmxpksa.webp",
+      "sizes": "1600x900",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
 }
