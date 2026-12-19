@@ -89,8 +89,8 @@ addLine = function (who, text) {
     const u = new SpeechSynthesisUtterance(text);
     const l = langBox ? langBox.value.toLowerCase() : "hindi";.
     u.lang = l.includes("eng") ? "en-IN" : "hi-IN";
-    u.pitch = 2.0;
-    u.rate = 1.0;
+    u.pitch = 0.6;
+    u.rate = 0.9;
     speechSynthesis.speak(u);
   }
 };
