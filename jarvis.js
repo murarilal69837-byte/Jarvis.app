@@ -1,4 +1,4 @@
-const MODEL_NAME = "openai/gpt-oss-120b";
+MODEL_NAME = "openai/gpt-oss-120b";
 const MODEL_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 const log = document.getElementById("log");
