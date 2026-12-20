@@ -1,4 +1,4 @@
-MODEL_NAME = "openai/gpt-oss-120b";
+const MODEL_NAME = "openai/gpt-oss-120b";
 const MODEL_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 const log = document.getElementById("log");
@@ -89,8 +89,6 @@ addLine = function (who, text) {
     const u = new SpeechSynthesisUtterance(text);
     const l = langBox ? langBox.value.toLowerCase() : "hindi";
     u.lang = l.includes("eng") ? "en-IN" : "hi-IN";
-    u.pitch = 0.6;
-    u.rate = 0.9;
     speechSynthesis.speak(u);
   }
 };
