@@ -92,3 +92,52 @@ addLine = function (who, text) {
     speechSynthesis.speak(u);
   }
 };
+// ---- Wake word mode: say "Hello Jarvis" ----
+const wakeBtn = document.createElement("button");
+wakeBtn.textContent = "👂 Wake: off";
+micBtn.insertAdjacentElement("afterend", wakeBtn);
+
+if (SR) {
+  const wake = new SR();
+  wake.continuous = true;
+  wake.interimResults = false;
+  wake.lang = "hi-IN";
+  let wakeOn = false;
+  let awake = false;
+  const WAKE_WORDS = ["hello jarvis", "hello jarvis", "हेलो जारविस", "हेलो जार्विस", "हैलो जारविस", "हैलो जार्विस"];
+
+  wake.onresult = (e) => {
+    if (window.speechSynthesis && speechSynthesis.speaking) return;
+    const t = e.results[e.results.length - 1][0].transcript.trim();
+    const low = t.toLowerCase();
+    if (awake) {
+      awake = false;
+      textBox.value = t;
+      send();
+      return;
+    }
+    for (const w of WAKE_WORDS) {
+      const i = low.indexOf(w);
+      if (i >= 0) {
+        const rest = t.slice(i + w.length).trim();
+        if (rest) { textBox.value = rest; send(); }
+        else { awake = true; }
+        return;
+      }
+    }
+  };
+  wake.onend = () => {
+    if (wakeOn) setTimeout(() => { try { wake.start(); } catch (e) {} }, 300);
+  };
+  wake.onerror = (e) => {
+    if (e.error !== "no-speech" && e.error !== "aborted") addLine("jarvis", "Wake error: " + e.error);
+  };
+  wakeBtn.onclick = () => {
+    wakeOn = !wakeOn;
+    wakeBtn.textContent = wakeOn ? "👂 Wake: on" : "👂 Wake: off";
+    if (wakeOn) { try { wake.start(); } catch (e) {} }
+    else { wake.stop(); }
+  };
+} else {
+  wakeBtn.onclick = () => alert("Chrome use kijiye.");
+}
