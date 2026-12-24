@@ -61,19 +61,23 @@ async function send() {
     addLine("jarvis", "Network error: " + e.message);
   }
 }
+
 const micBtn = document.createElement("button");
 micBtn.textContent = "🎤";
 textBox.insertAdjacentElement("afterend", micBtn);
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+let listening = false;
+let busy = false;
+
 if (!SR) {
   micBtn.onclick = () => alert("Is browser mein mic support nahi hai. Chrome use kijiye.");
 } else {
-  const rec = new SR();
+  rec = new SR();
   rec.continuous = true;
-  let listening = false;
   rec.onresult = (e) => {
-    if (window.speechSynthesis && speechSynthesis.speaking) return;
+    if (busy) return;
     const t = e.results[e.results.length - 1][0].transcript.trim();
     if (!t) return;
     textBox.value = t;
@@ -83,7 +87,7 @@ if (!SR) {
     if (e.error !== "no-speech" && e.error !== "aborted") addLine("jarvis", "Mic error: " + e.error);
   };
   rec.onend = () => {
-    if (listening) setTimeout(() => { try { rec.start(); } catch (e) {} }, 300);
+    if (listening && !busy) setTimeout(() => { try { rec.start(); } catch (e) {} }, 300);
   };
   micBtn.onclick = () => {
     listening = !listening;
@@ -92,10 +96,9 @@ if (!SR) {
     rec.lang = l.includes("eng") ? "en-IN" : "hi-IN";
     if (listening) { try { rec.start(); } catch (e) {} }
     else { rec.stop(); }
-  };  
-
-  
+  };
 }
+
 const oldAddLine = addLine;
 addLine = function (who, text) {
   oldAddLine(who, text);
@@ -104,13 +107,16 @@ addLine = function (who, text) {
     const u = new SpeechSynthesisUtterance(text);
     const l = langBox ? langBox.value.toLowerCase() : "hindi";
     u.lang = l.includes("eng") ? "en-IN" : "hi-IN";
+    u.onstart = () => {
+      busy = true;
+      if (rec) { try { rec.abort(); } catch (e) {} }
+    };
+    u.onend = () => {
+      setTimeout(() => {
+        busy = false;
+        if (listening && rec) { try { rec.start(); } catch (e) {} }
+      }, 500);
+    };
     speechSynthesis.speak(u);
   }
-};
-wake.onresult = (e) => {
-  if (window.speechSynthesis && speechSynthesis.speaking) return;
-  const t = e.results[e.results.length - 1][0].transcript.trim();
-  if (!t) return;
-  textBox.value = t;
-  send();
 };
