@@ -70,16 +70,31 @@ if (!SR) {
   micBtn.onclick = () => alert("Is browser mein mic support nahi hai. Chrome use kijiye.");
 } else {
   const rec = new SR();
+  rec.continuous = true;
+  let listening = false;
   rec.onresult = (e) => {
-    textBox.value = e.results[0][0].transcript;
+    if (window.speechSynthesis && speechSynthesis.speaking) return;
+    const t = e.results[e.results.length - 1][0].transcript.trim();
+    if (!t) return;
+    textBox.value = t;
     send();
   };
-  rec.onerror = (e) => addLine("jarvis", "Mic error: " + e.error);
+  rec.onerror = (e) => {
+    if (e.error !== "no-speech" && e.error !== "aborted") addLine("jarvis", "Mic error: " + e.error);
+  };
+  rec.onend = () => {
+    if (listening) setTimeout(() => { try { rec.start(); } catch (e) {} }, 300);
+  };
   micBtn.onclick = () => {
+    listening = !listening;
+    micBtn.textContent = listening ? "🔴" : "🎤";
     const l = langBox ? langBox.value.toLowerCase() : "hindi";
     rec.lang = l.includes("eng") ? "en-IN" : "hi-IN";
-    rec.start();
-  };
+    if (listening) { try { rec.start(); } catch (e) {} }
+    else { rec.stop(); }
+  };  
+
+  
 }
 const oldAddLine = addLine;
 addLine = function (who, text) {
